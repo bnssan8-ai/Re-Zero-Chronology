@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re:Zero − Chronological Books &amp; PDF Timeline</title>
+
+  <!-- Google Fonts: Cinzel (Display Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06070d',
+            midnight: '#0a0d1a',
+            abyss: '#130b24',
+            silver: '#cbd5e1',
+          },
+          boxShadow: {
+            'glow-purple': '0 0 25px rgba(168, 85, 247, 0.25)',
+            'glow-ice': '0 0 25px rgba(125, 211, 252, 0.22)',
+            'glow-gold': '0 0 25px rgba(245, 158, 11, 0.28)',
+            'glow-crimson': '0 0 25px rgba(244, 63, 94, 0.25)',
+            'glow-emerald': '0 0 25px rgba(52, 211, 153, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #06070d;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Atmospheric Starry Nebula Background */
+    .nebula-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 15%, rgba(88, 28, 135, 0.24), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 35%, rgba(30, 58, 138, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 85%, rgba(124, 58, 237, 0.16), transparent 65%),
+        linear-gradient(180deg, #06070d 0%, #0a0d1a 45%, #130b24 100%);
+    }
+
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(168,85,247,0.55), transparent),
+        radial-gradient(1px 1px at 45% 12%, rgba(125,211,252,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 64% 26%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 82% 16%, rgba(245,158,11,0.5), transparent),
+        radial-gradient(1px 1px at 91% 54%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 18% 76%, rgba(125,211,252,0.5), transparent),
+        radial-gradient(1px 1px at 52% 68%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1.5px 1.5px at 76% 84%, rgba(168,85,247,0.5), transparent),
+        radial-gradient(1px 1px at 34% 91%, rgba(255,255,255,0.4), transparent);
+      animation: twinkle 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; }
+      50% { opacity: 0.9; }
+      100% { opacity: 0.65; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes targetPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
+      70% { box-shadow: 0 0 0 18px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .highlight-pulse {
+      animation: targetPulse 1.4s ease-out 2;
+      border-color: #fbbf24 !important;
+    }
+
+    .timeline-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .timeline-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased selection:bg-purple-500/40 selection:text-white">
+  <div class="nebula-bg"></div>
+  <div class="stars-layer"></div>
+
+  <!-- Sticky Top Control Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-700/50 bg-[#070913]/85 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-400/40 bg-purple-950/60 shadow-glow-purple group-hover:border-purple-300/70 transition">
+            <svg class="h-6 w-6 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12M6 21h12M7 3v3a5 5 0 005 5 5 5 0 005-5V3M7 21v-3a5 5 0 015-5 5 5 0 015 5v3" />
+              <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <h1 class="font-serif text-sm sm:text-base md:text-lg font-bold tracking-wider text-slate-100 whitespace-nowrap">
+              RE:ZERO <span class="text-purple-400 font-semibold hidden lg:inline">− CHRONOLOGY</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400 tracking-wide">
+              Anime, Light Novels, Side Phases &amp; Reading Tracker
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Controls: Search + Spoiler Shield + Tracker Actions -->
+        <div class="hidden md:flex flex-wrap xl:flex-nowrap items-center gap-2 flex-1 min-w-0 justify-end">
+          <div class="relative w-40 lg:w-52 shrink">
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              id="searchInputDesktop"
+              type="text"
+              placeholder="Search anime, books, chapters, phases..."
+              class="w-full rounded-xl border border-slate-700/70 bg-slate-900/70 py-1.5 pl-9 pr-8 text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:border-purple-400/70 focus:outline-none focus:ring-2 focus:ring-purple-500/25 transition"
+            />
+            <button id="clearSearchDesktop" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1" aria-label="Clear search">✕</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0 rounded-xl border border-amber-500/30 bg-amber-950/20 px-2.5 py-1.5">
+            <svg class="h-3.5 w-3.5 shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+            </svg>
+            <label for="spoilerSelectDesktop" class="sr-only">Spoiler Shield</label>
+            <select id="spoilerSelectDesktop" class="bg-transparent text-xs font-medium text-amber-200 focus:outline-none cursor-pointer pr-1">
+              <option value="99" class="bg-[#0a0d1a] text-slate-100">All Arcs (LN &amp; 2026)</option>
+              <option value="9" class="bg-[#0a0d1a] text-slate-100">Up to Arc 9</option>
+              <option value="6" class="bg-[#0a0d1a] text-slate-100">Up to Arc 6</option>
+              <option value="5" class="bg-[#0a0d1a] text-slate-100">Up to Arc 5 (S3)</option>
+              <option value="4" class="bg-[#0a0d1a] text-slate-100">Up to Arc 4 (S2)</option>
+              <option value="3" class="bg-[#0a0d1a] text-slate-100">Up to Arc 3 (S1)</option>
+              <option value="2" class="bg-[#0a0d1a] text-slate-100">Up to Arc 2</option>
+            </select>
+          </div>
+
+          <button id="btnAllSideDrawer" class="shrink-0 whitespace-nowrap rounded-xl border border-purple-400/40 bg-purple-950/50 px-2.5 py-1.5 text-xs font-medium text-purple-200 hover:bg-purple-900/60 transition" title="Browse & search all 364 Side Stories across Phases 00–11">
+            364 Side Stories
+          </button>
+          <button id="btnAddCustom" class="shrink-0 whitespace-nowrap rounded-xl border border-slate-700/70 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-purple-400/60 transition">
+            + Add
+          </button>
+          <button id="btnExport" class="shrink-0 whitespace-nowrap rounded-xl border border-slate-700/70 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition" title="Export browser progress backup JSON">
+            Export
+          </button>
+          <label class="shrink-0 whitespace-nowrap cursor-pointer rounded-xl border border-slate-700/70 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition" title="Import progress JSON into your browser">
+            Import
+            <input type="file" id="importFileInput" accept=".json" hidden />
+          </label>
+          <span id="syncBadge" class="shrink-0 whitespace-nowrap rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-300" title="Each visitor's reading progress is stored privately in their own browser">
+            Saved in browser
+          </span>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button
+          id="mobileToolsToggle"
+          class="md:hidden flex items-center gap-1.5 rounded-xl border border-slate-700/70 bg-slate-900/80 px-3 py-2 text-xs font-medium text-slate-200 active:scale-95 transition"
+          aria-expanded="false"
+        >
+          <svg class="h-4 w-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <span>Tools &amp; Shield</span>
+        </button>
+      </div>
+
+      <!-- Mobile Collapsible Search & Controls -->
+      <div id="mobileToolsPanel" class="hidden md:hidden mt-3 pt-3 border-t border-slate-800/80 space-y-2.5">
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="searchInputMobile"
+            type="text"
+            placeholder="Search anime, books, chapters, phases..."
+            class="w-full rounded-xl border border-slate-700/70 bg-slate-900/80 py-2 pl-9 pr-8 text-sm text-slate-100 placeholder-slate-400 focus:border-purple-400/70 focus:outline-none"
+          />
+          <button id="clearSearchMobile" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1.5">✕</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-950/25 px-3 py-1.5">
+            <span class="text-xs font-medium text-amber-300">Shield:</span>
+            <select id="spoilerSelectMobile" class="bg-transparent text-xs font-semibold text-amber-100 focus:outline-none">
+              <option value="99" class="bg-[#0a0d1a]">All Arcs</option>
+              <option value="9" class="bg-[#0a0d1a]">Up to Arc 9</option>
+              <option value="6" class="bg-[#0a0d1a]">Up to Arc 6</option>
+              <option value="5" class="bg-[#0a0d1a]">Up to Arc 5</option>
+              <option value="4" class="bg-[#0a0d1a]">Up to Arc 4</option>
+              <option value="3" class="bg-[#0a0d1a]">Up to Arc 3</option>
+              <option value="2" class="bg-[#0a0d1a]">Up to Arc 2</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btnAllSideDrawerMobile" class="rounded-xl border border-purple-400/40 bg-purple-950/50 px-2.5 py-1.5 text-xs text-purple-200">364 Side Stories</button>
+            <button id="btnAddCustomMobile" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category & Status Filter Chips -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="filterBar">
+          <button data-filter="all" class="filter-chip shrink-0 rounded-full border border-purple-400/60 bg-purple-500/20 px-3.5 py-1.5 text-xs font-medium text-purple-100 transition">
+            All Timeline
+          </button>
+          <button data-filter="prequel-ex" class="filter-chip shrink-0 flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-sky-400/50 transition">
+            <span class="h-2 w-2 rounded-full bg-sky-300"></span>
+            EX &amp; Prequels
+          </button>
+          <button data-filter="anime" class="filter-chip shrink-0 flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-400/50 transition">
+            <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+            Anime (S1–S4)
+          </button>
+          <button data-filter="main_ln" class="filter-chip shrink-0 flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-indigo-400/50 transition">
+            <span class="h-2 w-2 rounded-full bg-indigo-400"></span>
+            Light Novels (Vols. 26–46)
+          </button>
+          <button data-filter="side_content" class="filter-chip shrink-0 flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-purple-400/50 transition">
+            <span class="h-2 w-2 rounded-full bg-purple-400"></span>
+            Side Phases (00–10)
+          </button>
+          <button data-filter="if-route" class="filter-chip shrink-0 flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-400/50 transition">
+            <span class="h-2 w-2 rounded-full bg-rose-400"></span>
+            IF Branches &amp; AUs
+          </button>
+          <button data-filter="turning-point" class="filter-chip shrink-0 flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-amber-400/50 transition">
+            <span class="text-amber-400 text-[11px]">✦</span>
+            Pivotal / Reading
+          </button>
+          <button data-filter="new-updates" class="filter-chip shrink-0 flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-400/50 transition">
+            <span class="text-rose-400 text-[11px]">★</span>
+            2025–2026 Updates
+          </button>
+        </div>
+
+        <!-- Quick Reading Status Filter -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="statusFilterBar">
+          <button data-status-filter="all" class="status-filter-chip rounded-full border border-slate-600 bg-slate-800/80 px-2.5 py-1 text-[11px] font-semibold text-white">All</button>
+          <button data-status-filter="reading" class="status-filter-chip rounded-full border border-slate-700/70 bg-slate-900/60 px-2.5 py-1 text-[11px] font-medium text-amber-300">● Reading</button>
+          <button data-status-filter="completed" class="status-filter-chip rounded-full border border-slate-700/70 bg-slate-900/60 px-2.5 py-1 text-[11px] font-medium text-emerald-300">✓ Completed</button>
+          <button data-status-filter="unread" class="status-filter-chip rounded-full border border-slate-700/70 bg-slate-900/60 px-2.5 py-1 text-[11px] font-medium text-slate-300">? Unread</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative mx-auto max-w-5xl px-4 pt-9 pb-6 text-center sm:px-6 sm:pt-12">
+    <div class="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-950/40 px-4 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-purple-200 mb-4">
+      <span>✦</span> Chronological Canon Order &amp; Side Phase Index <span>✦</span>
+    </div>
+    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-200 to-purple-300">
+      RE:ZERO − CHRONOLOGICAL ATLAS
+    </h2>
+    <p class="mt-3 mx-auto max-w-2xl text-sm sm:text-base text-slate-300/90 leading-relaxed">
+      Anime Seasons 1–4 (Arcs 1–6), unadapted Light Novels (Vols. 26–46), EX prequels, inline <strong class="text-rose-300">IF Branches</strong> at their canon divergence points, and all <strong class="text-purple-200">364 Side Chapters</strong> labeled cleanly by Phase (Phase 00–11) and chapter range. Your reading progress saves privately in your own browser.
+    </p>
+
+    <!-- Visual Legend -->
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-300">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc]"></span>
+        <span>EX &amp; Prequels</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+        <span>Anime (S1–S4 · Arcs 1–6)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]"></span>
+        <span>Light Novels (Vols. 26–46)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-purple-400 shadow-[0_0_8px_#a855f7]"></span>
+        <span>Side Phases (00–10)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-amber-400 text-sm leading-none drop-shadow-[0_0_6px_rgba(251,191,36,0.8)]">✦</span>
+        <span>Currently Reading / Turning Point</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <span>Completed</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-4 border-t-2 border-dashed border-rose-400"></span>
+        <span>Inline IF Branches &amp; Phase 11 AUs</span>
+      </div>
+    </div>
+
+    <!-- Personal Reading Dashboard & EX2 -> Next Continuity Strip -->
+    <div class="mt-7 rounded-2xl border border-slate-700/60 bg-[#0c1020]/85 backdrop-blur-md p-4 sm:p-5 text-left shadow-glow-purple">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <!-- Progress Counters -->
+        <div class="md:col-span-4 grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-800 bg-[#070914]/80 p-3">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Books Done</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <strong id="statBooksDone" class="text-base font-bold text-white">0 / 0</strong>
+              <span id="statBooksPct" class="text-xs text-emerald-300 font-semibold">0%</span>
+            </div>
+            <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div id="barBooks" class="h-full bg-gradient-to-r from-purple-400 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-[#070914]/80 p-3">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Chapters</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <strong id="statChaptersDone" class="text-base font-bold text-white">0 / 0</strong>
+              <span id="statChaptersPct" class="text-xs text-sky-300 font-semibold">0%</span>
+            </div>
+            <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div id="barChapters" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Currently Reading + Continuity Path -->
+        <div class="md:col-span-8 rounded-xl border border-amber-500/30 bg-amber-950/15 p-3 sm:px-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">
+              ✦ Currently Reading &amp; What Connects Next in Timeline
+            </span>
+            <span id="continuityHint" class="text-[11px] text-slate-400">Click any item below to jump or inspect</span>
+          </div>
+          <div id="currentlyReadingStrip" class="flex flex-wrap items-center gap-2 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Desktop Quick-Jump Rail -->
+  <aside
+    id="quickJumpRail"
+    class="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-30 flex-col gap-1.5 rounded-2xl border border-slate-700/50 bg-[#0a0d1a]/80 p-2.5 backdrop-blur-md shadow-xl max-w-[165px]"
+    aria-label="Quick Jump Navigation"
+  >
+    <div class="px-2 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400 border-b border-slate-800">
+      Quick Jump
+    </div>
+    <nav id="quickJumpLinks" class="flex flex-col gap-1 max-h-[60vh] overflow-y-auto no-scrollbar"></nav>
+  </aside>
+
+  <!-- Main Timeline Container -->
+  <main class="relative mx-auto max-w-6xl px-4 pb-24 sm:px-6 xl:pl-48">
+    <!-- Result Counter & Reset -->
+    <div id="statusBar" class="mb-6 flex items-center justify-between text-xs text-slate-400 px-1">
+      <span id="resultCount">Showing all timeline entries</span>
+      <button id="resetAllBtn" class="hidden text-purple-300 hover:text-purple-200 underline underline-offset-2">
+        Reset filters
+      </button>
+    </div>
+
+    <!-- Chronological Spine Wrapper -->
+    <div id="timelineWrapper" class="relative">
+      <div class="absolute top-0 bottom-0 left-5 lg:left-1/2 lg:-translate-x-1/2 w-0.5 bg-slate-800/90 rounded-full"></div>
+      <div
+        id="spineProgress"
+        class="absolute top-0 left-5 lg:left-1/2 lg:-translate-x-1/2 w-0.5 bg-gradient-to-b from-sky-400 via-purple-500 to-amber-400 rounded-full shadow-[0_0_12px_rgba(168,85,247,0.8)] transition-all duration-150"
+        style="height: 0%;"
+      ></div>
+
+      <div id="timelineList" class="space-y-8 lg:space-y-10"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden my-16 rounded-2xl border border-slate-800 bg-slate-900/50 p-10 text-center">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-purple-950/60 text-purple-300 border border-purple-500/30">
+        ✦
+      </div>
+      <h3 class="font-serif text-lg font-semibold text-slate-200">No Books Found</h3>
+      <p class="mt-1 text-sm text-slate-400">Try adjusting your search keywords, category, or status filters.</p>
+      <button id="emptyResetBtn" class="mt-4 rounded-xl border border-purple-400/50 bg-purple-500/20 px-4 py-2 text-xs font-medium text-purple-100 hover:bg-purple-500/30 transition">
+        Show All Entries
+      </button>
+    </div>
+
+    <!-- Standalone Alternate Universes & Phase 11 Extras -->
+    <section id="ifRoutesSection" class="mt-20 pt-10 border-t border-dashed border-rose-500/30">
+      <div class="mb-8 text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-rose-500/40 bg-rose-950/40 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-rose-300">
+          Phase 11 Chapters #11–52 · Non-Canon &amp; Crossovers
+        </span>
+        <h3 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-slate-100">
+          Standalone Non-Canon AUs, School Parodies &amp; Crossovers
+        </h3>
+        <p class="mt-2 mx-auto max-w-2xl text-xs sm:text-sm text-slate-400">
+          Canon-branching IF Routes (<strong>Pride</strong>, <strong>Wrath</strong>, <strong>Sloth</strong>, <strong>Melancholy</strong>, <strong>Greed</strong>, <strong>Gluttony</strong>, <strong>Azamuku</strong>, and <strong>Sasageru</strong>) appear <em>inline</em> on the main timeline right after their divergence Arc. Listed below are Phase 11&apos;s standalone alternate universes (Lust IF Ch. #30–31, Mimagau IF Ch. #32, Re:Zero Academy Ch. #33–39, and Isekai Quartet / April Fools Extras Ch. #11–52).
+        </p>
+      </div>
+
+      <div id="ifRoutesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- Scroll-to-Top Floating Button -->
+  <button
+    id="scrollTopBtn"
+    class="fixed bottom-5 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full border border-purple-400/50 bg-[#0d1021]/90 text-purple-200 shadow-glow-purple backdrop-blur-md hover:bg-purple-900/60 active:scale-95 transition"
+    aria-label="Scroll to top"
+  >
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Interactive Encyclopedia + Chapter Checklist + PDF Drawer -->
+  <div id="detailOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="detailBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <div
+      id="detailPanel"
+      class="drawer-panel absolute bottom-0 left-0 right-0 max-h-[90vh] lg:top-0 lg:bottom-0 lg:left-auto lg:right-0 lg:w-full lg:max-w-xl lg:max-h-none flex flex-col rounded-t-3xl lg:rounded-t-none lg:rounded-l-3xl border-t lg:border-t-0 lg:border-l border-slate-700/70 bg-[#0b0e1d] shadow-2xl translate-y-full lg:translate-y-0 lg:translate-x-full"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+    >
+      <div class="lg:hidden flex justify-center pt-3 pb-1">
+        <div class="h-1.5 w-12 rounded-full bg-slate-600/70"></div>
+      </div>
+
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 px-5 py-4 sm:px-6">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="drawerIcon" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border"></div>
+          <div class="min-w-0">
+            <div id="drawerPeriod" class="text-[11px] font-semibold uppercase tracking-widest text-slate-400"></div>
+            <h3 id="drawerTitle" class="font-serif text-base sm:text-lg font-bold text-white leading-snug"></h3>
+          </div>
+        </div>
+        <button
+          id="closeDrawerBtn"
+          class="rounded-xl border border-slate-700/70 bg-slate-900/70 p-2 text-slate-400 hover:text-white hover:border-slate-500 transition shrink-0"
+          aria-label="Close details"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="drawerBody" class="flex-1 overflow-y-auto px-5 py-5 sm:px-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- 364 Side Stories Searchable Index Modal -->
+  <div id="sideIndexOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="sideIndexBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative mx-auto mt-6 mb-6 max-w-5xl max-h-[88vh] flex flex-col rounded-2xl border border-slate-700/70 bg-[#0b0e1d] shadow-2xl mx-4 sm:mx-auto">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-white">All 364 Chronological Side Stories (Phases 00–11)</h3>
+          <p class="text-xs text-slate-400">Check off individual chapters or check the exact Phase, chapter number (#1–N), and page range where each story belongs.</p>
+        </div>
+        <button id="closeSideIndexBtn" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-300 hover:text-white">✕ Close</button>
+      </div>
+      <div class="px-5 py-3 border-b border-slate-800/80 flex flex-wrap gap-2 items-center">
+        <input id="sideIndexSearch" type="text" placeholder="Filter 364 side stories (e.g. Mayonnaise, Joshua, Frozen Days, Sword Identity, Phase 02)..." class="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs sm:text-sm text-white focus:border-purple-400 focus:outline-none" />
+        <span id="sideIndexCount" class="text-xs text-slate-400">364 stories</span>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 py-3">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead class="sticky top-0 bg-[#0b0e1d] text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-2 pr-2">Done</th>
+              <th class="py-2 pr-3">Story / Chapter</th>
+              <th class="py-2 pr-3 hidden sm:table-cell">Source</th>
+              <th class="py-2 pr-3 hidden md:table-cell">Orig</th>
+              <th class="py-2">Phase &amp; Chapter Ref</th>
+            </tr>
+          </thead>
+          <tbody id="sideIndexBody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Book Modal -->
+  <dialog id="customModal" class="rounded-2xl border border-slate-700/80 bg-[#0d1022] text-slate-100 p-0 max-w-lg w-[92%] shadow-2xl backdrop:bg-black/75">
+    <form method="dialog" id="customForm" class="flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <h3 class="font-serif text-base font-bold">Add Custom Book / Update</h3>
+        <button type="button" id="btnCloseModal" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <label class="block space-y-1">
+          <span class="text-slate-400 font-medium">Title</span>
+          <input type="text" id="customTitle" required placeholder="e.g., Re:Zero Short Story Collection 14" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-purple-400 focus:outline-none" />
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="text-slate-400 font-medium">Era</span>
+            <select id="customEra" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white"></select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-slate-400 font-medium">Category</span>
+            <select id="customCategory" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white">
+              <option value="ex">EX / Bonus Novel</option>
+              <option value="anime">Anime Season</option>
+              <option value="main_ln">Main LN</option>
+              <option value="prequel">Prequel</option>
+              <option value="side_content">Side Phase</option>
+              <option value="if_route">IF Route / Branch</option>
+            </select>
+          </label>
+        </div>
+        <label class="block space-y-1">
+          <span class="text-slate-400 font-medium">Time Position</span>
+          <input type="text" id="customTimePos" placeholder="e.g., Post-Arc 9 / Late 2026" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+        </label>
+        <label class="block space-y-1">
+          <span class="text-slate-400 font-medium">Chapters (one per line, optional)</span>
+          <textarea id="customChapters" rows="3" placeholder="Prologue&#10;Chapter 1&#10;Chapter 2" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"></textarea>
+        </label>
+        <label class="block space-y-1">
+          <span class="text-slate-400 font-medium">Summary</span>
+          <textarea id="customSummary" rows="2" placeholder="Notes or overview..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"></textarea>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 border-t border-slate-800 px-5 py-3">
+        <button type="button" id="btnCancelModal" class="rounded-xl border border-slate-700 px-3.5 py-1.5 text-xs text-slate-300 hover:text-white">Cancel</button>
+        <button type="submit" class="rounded-xl bg-purple-600 hover:bg-purple-500 px-4 py-1.5 text-xs font-semibold text-white">Add Book</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
